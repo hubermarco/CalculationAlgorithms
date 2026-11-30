@@ -36,7 +36,7 @@ namespace CalculationAlgorithm
             var variableNameList = new List<string>();
             var variableValuesList = new List<string[]>();
 
-            var inputList = input.Split('|').Select(s => s.Trim()).ToArray();
+            var inputList = input.Split('|').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToArray();
 
             var termString = inputList.FirstOrDefault();
 
@@ -138,8 +138,19 @@ namespace CalculationAlgorithm
             }
             else
             {
-                variableValues = variableValuesStringWithoutBracktes.Split(',', ' ', ';').
-                    Select(s => s.Trim()).Where(x => !string.IsNullOrEmpty(x)).ToArray();
+                if(variableValuesStringWithoutBracktes.ToLower().Contains('c'))
+                {
+                    var values = variableValuesStringWithoutBracktes.ToLower().Split('c');
+                    variableValues = Enumerable.Repeat(
+                        element: double.Parse(values[0], CultureInfo.InvariantCulture),
+                        count: int.Parse(values[1], CultureInfo.InvariantCulture)).
+                        Select(i => i.ToString(CultureInfo.InvariantCulture)).ToArray();
+                }
+                else
+                {
+                    variableValues = variableValuesStringWithoutBracktes.Split(',', ' ', ';').
+                        Select(s => s.Trim()).Where(x => !string.IsNullOrEmpty(x)).ToArray();
+                }   
             }    
         }
     }

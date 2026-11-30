@@ -645,6 +645,14 @@ namespace CalculationAlgorithmTests
         }
 
         [Test]
+        public void When_a_calculation_is_done_with_2_variables_with_range_then_the_result_is_as_expected_2()
+        {
+            var stringResult = _calculationAlgorithm.CalculateForArithmetricInputs("x+y|x=1:3|y=2.5c3");
+
+            Assert.AreEqual("3.5, 4.5, 5.5", stringResult);
+        }
+
+        [Test]
         public void When_a_calculation_is_done_with_3_variables_with_range_then_the_result_is_as_expected()
         {
             var stringResult = _calculationAlgorithm.CalculateForArithmetricInputs("x+y*z|x=3 4|y=4 5|z=5 6");
