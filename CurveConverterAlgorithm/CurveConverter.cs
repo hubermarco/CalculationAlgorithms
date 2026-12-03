@@ -282,8 +282,15 @@ namespace CurveConverterAlgorithm
                grid: grid);
         }
 
-        private static string[] SplitString(string str) => 
-            str.Split(new[] { ':', ',', '{', '}', '[', ']', '(', ')', ' ', ';', '/', '\\', '\r' }, StringSplitOptions.RemoveEmptyEntries).
-            Where(line => line.Any(char.IsDigit)).ToArray();
+        private static string[] SplitString(string str)
+        {
+            var splittedStringArray = str.Split(new[] { ':', ',', '{', '}', '[', ']', '(', ')', ' ', ';', '/', '\\', '\r' }, 
+                StringSplitOptions.RemoveEmptyEntries).
+                Where(line => line.Any(char.IsDigit)).ToArray();
+
+            var validSplittedStringArray = splittedStringArray.Where(x => double.TryParse(x, out _)).ToArray();
+
+            return validSplittedStringArray;
+        } 
     }
 }

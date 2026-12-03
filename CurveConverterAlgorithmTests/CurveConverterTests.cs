@@ -182,6 +182,19 @@ namespace CalculationAlgorithmWrapperTests
         }
 
         [Test]
+        public void When_text_string_containing_curve_values_is_converted_then_corresponding_result_is_returned_7()
+        {
+            var inputString = "<Element ID=\"CompressionKneepoint1\" remark=\"ClientInput\">[53 47 47 48 48 49 50 51 51 52 54 55 54 54 53 51 52 53 54 57]</Element>";
+
+            var curveConverterValues = CurveConverter.ConvertInputString(
+                inputString: inputString,
+                inputFormat: InputFormat.Automatic);
+
+            Assert.AreEqual(20, curveConverterValues.Curve.Count, "curve.Count");
+            Assert.AreEqual(53, curveConverterValues.Curve[0]);
+        }
+
+        [Test]
         public void When_investment_string_is_converted_then_corresponding_result_is_returned()
         {
             var currentDirectory = GetCurrentDirectory();
