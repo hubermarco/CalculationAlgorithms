@@ -248,14 +248,18 @@ namespace CurveConverterAlgorithm
                 new[] {'\n'}, StringSplitOptions.RemoveEmptyEntries).
                 Where(line => line.Any(char.IsDigit)).ToList();
 
-            if (textStringLines.Count >= 2)
+            var filteredTextStringLines = textStringLines.Where(
+                line => SplitString(line).Select(
+                    gridString => double.Parse(gridString, CultureInfo.InvariantCulture)).Count() != 0).ToList();
+
+            if (filteredTextStringLines.Count >= 2)
             {
-                grid = SplitString(textStringLines[0]).Select(gridString => double.Parse(gridString, CultureInfo.InvariantCulture)).ToList();
-                curve = SplitString(textStringLines[1]).Select(valueString => double.Parse(valueString, CultureInfo.InvariantCulture)).ToList();
+                grid = SplitString(filteredTextStringLines[0]).Select(gridString => double.Parse(gridString, CultureInfo.InvariantCulture)).ToList();
+                curve = SplitString(filteredTextStringLines[1]).Select(valueString => double.Parse(valueString, CultureInfo.InvariantCulture)).ToList();
             }
             else
             {
-                curve = SplitString(textStringLines.FirstOrDefault() ?? string.Empty).
+                curve = SplitString(filteredTextStringLines.FirstOrDefault() ?? string.Empty).
                     Select(valueString => double.Parse(valueString, CultureInfo.InvariantCulture)).ToList();
             }
 
