@@ -78,9 +78,11 @@ namespace CurveConverterAlgorithm
         public static InputFormat GetUsedInputFormat(string inputString, InputFormat inputFormat)
         {
             var usedInputFormat = inputFormat;
+
             var isInputStringDebugString = 
-                (inputString.Count(c => c == '\t') >= inputString.Count(c => c == '\n')) &&
+                (inputString.Count(c => c == '\t') > inputString.Count(c => c == '\n')) &&
                 (inputString.Count(c => c == '\n') > 0);
+
             var isInvestmentString = inputString.Contains("Date") ||
                 (Regex.Matches(inputString, _datePattern).Count > 0);
           
