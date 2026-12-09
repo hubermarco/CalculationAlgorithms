@@ -195,7 +195,7 @@ namespace CalculationAlgorithmWrapperTests
         }
 
         [Test]
-        public void When_text_string_containing_curve_values_is_converted_then_corresponding_result_is_returned_8()
+            public void When_text_string_containing_curve_values_is_converted_then_corresponding_result_is_returned_8()
         {
             var inputString = " <target name=\"TG_MPOF1_AcpOpen_Cluster05\" maxTolerance=\"3.0\">\r\n\t<curvedata " +
                 "CurveDataName=\"MPO_Target\" CurveStatus=\"final\" Format=\"FreqdBCurveDouble\">\r\n\t   " +
@@ -204,7 +204,21 @@ namespace CalculationAlgorithmWrapperTests
 
             var curveConverterValues = CurveConverter.ConvertInputString(
                 inputString: inputString,
-                inputFormat: InputFormat.Text);
+                inputFormat: InputFormat.Automatic);
+
+            Assert.AreEqual(11, curveConverterValues.Curve.Count, "curve.Count");
+            Assert.AreEqual(122.615, Math.Round(curveConverterValues.Curve[0], 3));
+        }
+
+        [Test]
+        public void When_text_string_containing_curve_values_is_converted_then_corresponding_result_is_returned_9()
+        {
+            var inputString = "125 250 500 750 1000 1500 2000 3000 4000 6000 8000" +
+                "[122.6151 112.5276 113.2077 110.1962 105.4049 107.9877 108.0986 115.7 113.6 111.4003 113.0003]";
+
+            var curveConverterValues = CurveConverter.ConvertInputString(
+                inputString: inputString,
+                inputFormat: InputFormat.Automatic);
 
             Assert.AreEqual(11, curveConverterValues.Curve.Count, "curve.Count");
             Assert.AreEqual(122.615, Math.Round(curveConverterValues.Curve[0], 3));

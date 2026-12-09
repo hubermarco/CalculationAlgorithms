@@ -78,12 +78,14 @@ namespace CurveConverterAlgorithm
         public static InputFormat GetUsedInputFormat(string inputString, InputFormat inputFormat)
         {
             var usedInputFormat = inputFormat;
-            var isInputStringDebugString = inputString.Contains("\t");
+            var isInputStringDebugString = 
+                (inputString.Count(c => c == '\t') >= inputString.Count(c => c == '\n')) &&
+                (inputString.Count(c => c == '\n') > 0);
             var isInvestmentString = inputString.Contains("Date") ||
                 (Regex.Matches(inputString, _datePattern).Count > 0);
           
-            // RegexOptions.IgnoreCase ignoriert die Groß- und Kleinschreibung von x, y, z
-            var isArithmetricString = Regex.Matches(inputString, @"\|\s*[xyz]\s*=\s*", RegexOptions.IgnoreCase).Count > 0;
+            // RegexOptions.IgnoreCase ignoriert die Groß- und Kleinschreibung von x, y, z, t
+            var isArithmetricString = Regex.Matches(inputString, @"\|\s*[xyzt]\s*=\s*", RegexOptions.IgnoreCase).Count > 0;
 
             if (inputFormat == InputFormat.Automatic)
             {
@@ -245,7 +247,7 @@ namespace CurveConverterAlgorithm
             var textStringWithSingleSpaces = Regex.Replace(textStringWithoutLetters, " {2,}", " ");
 
             var textStringLines = textStringWithSingleSpaces.Split(
-                new[] {'\n'}, StringSplitOptions.RemoveEmptyEntries).
+                new[] {'\n', '[', '(', '{', ']', '}', ')' }, StringSplitOptions.RemoveEmptyEntries).
                 Where(line => line.Any(char.IsDigit)).ToList();
 
             var filteredTextStringLines = textStringLines.Where(
