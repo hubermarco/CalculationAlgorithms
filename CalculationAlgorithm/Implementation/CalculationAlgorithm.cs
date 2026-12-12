@@ -29,12 +29,12 @@ namespace CalculationAlgorithm
             return result;
         }
 
-        public (IList<string> VariableNameList, List<string> VariableValuesUsedList, string Output) CalculateForArithmetricInputsWithRange(string input, int decimalPlaces = -1)
+        public (IDictionary<string, string> VariableDict, string Output) CalculateForArithmetricInputsWithRange(string input, int decimalPlaces = -1)
         {
             string result = "";
-            var variableValuesUsedList = new List<string>();
             var variableNameList = new List<string>();
             var variableValuesList = new List<string[]>();
+            var variableDict = new Dictionary<string, string>();
 
             var inputList = input.Split('|').Select(s => s.Trim()).Where(s => !string.IsNullOrEmpty(s)).ToArray();
 
@@ -58,9 +58,9 @@ namespace CalculationAlgorithm
                 for (var i = 0; i < variableStringList.Count; i++)
                 {
                     GetVariableNameAndValues(variableStringList[i], out var variableNameString, out var variableValues);
-                    variableValuesUsedList.Add(variableValues.Aggregate((total, next) => total + ", " + next));
                     variableNameList.Add(variableNameString);
                     variableValuesList.Add(variableValues);
+                    variableDict.Add(variableNameString, variableValues.Aggregate((total, next) => total + ", " + next));
                 }
 
                 for (var i = 1; i < variableValuesList.Count; i++)
@@ -87,7 +87,7 @@ namespace CalculationAlgorithm
                 result = $"{RoundResult2DecimalPlaces(calcTreeResult.GetResult(), decimalPlaces)}";
             }
 
-            return (VariableNameList: variableNameList, VariableValuesUsedList: variableValuesUsedList, Output:result);
+            return (VariableDict: variableDict, Output:result);
         }
 
         public string CalculateForStringInputs(string input)
