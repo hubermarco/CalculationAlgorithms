@@ -1,6 +1,9 @@
 using CalculationAlgorithm;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using static Microsoft.FSharp.Core.ByRefKinds;
 
 namespace CalculationAlgorithmWrapper
 {
@@ -23,7 +26,16 @@ namespace CalculationAlgorithmWrapper
 
         public string SetCalculationString(string calculationString)
         {
-            var calculationStringPrepared = InputStringHelper.PrepareInputString(calculationString);
+            var calculationStringModified = calculationString.Replace("\r", "");
+
+            var calculationStringPrepared = calculationStringModified.Contains("\n=") ?
+                calculationStringModified.Split(new[] { "\n=" }, StringSplitOptions.None).First() : 
+                calculationStringModified;
+
+            calculationStringPrepared = Regex.Replace(calculationStringPrepared, @"\n+", "\n");
+
+            if(calculationStringPrepared.Last() == '\n')
+                calculationStringPrepared = calculationStringPrepared.Remove(calculationStringPrepared.Length - 1);
 
             if (calculationStringPrepared != "0" && calculationStringPrepared != "")
             {

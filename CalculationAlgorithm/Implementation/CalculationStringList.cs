@@ -27,7 +27,8 @@ namespace CalculationAlgorithm
         {
             List<string> inputStringList;
 
-            var inputStringWithoutTabs = inputString.Replace("\t", " ");
+            var inputStringWithoutTabs = inputString.Replace("\t", " ").
+                Replace("\n\r", " ").Replace("\n", " ").Replace("\r", " ");
 
             var inuputStringWithComma = ReplaceNumbersInBracketsWithCommaSeparatedNumbers(inputStringWithoutTabs);
 
