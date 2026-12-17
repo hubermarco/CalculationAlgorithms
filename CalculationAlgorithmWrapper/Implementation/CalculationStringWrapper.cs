@@ -32,6 +32,10 @@ namespace CalculationAlgorithmWrapper
                 calculationStringModified.Split(new[] { "\n=" }, StringSplitOptions.None).First() : 
                 calculationStringModified;
 
+            calculationStringPrepared = calculationStringPrepared.Contains("\nError:") ?
+                calculationStringPrepared.Split(new[] { "\nError:" }, StringSplitOptions.None).First() :
+                calculationStringPrepared;
+
             calculationStringPrepared = Regex.Replace(calculationStringPrepared, @"\n+", "\n");
 
             if(calculationStringPrepared.Last() == '\n')
