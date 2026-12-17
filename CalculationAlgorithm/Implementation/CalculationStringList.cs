@@ -49,20 +49,22 @@ namespace CalculationAlgorithm
 
         private static string ReplaceNumbersInBracketsWithCommaSeparatedNumbers(string inputString)
         {
-            string pattern = @"(\[[^\]]+\]|\([^\)]+\)|\{[^\}]+\})";
+            var pattern = @"(\[[^\]]+\]|\([^\)]+\)|\{[^\}]+\})";
+            var numberPattern = @"^\s*-?\d+(\.\d+)?(\s+-?\d+(\.\d+)?)*\s*$";
 
-            string result = Regex.Replace(inputString, pattern, match =>
+            var result = Regex.Replace(inputString, pattern, match =>
             {
                 string fullMatch = match.Value;
                 // Extrahiere den Inhalt ohne die äußeren Klammern
-                string content = fullMatch.Substring(1, fullMatch.Length - 2);
+                var content = fullMatch.Substring(1, fullMatch.Length - 2);
 
                 // Prüfe mit Regex.IsMatch, ob der Inhalt NUR aus Zahlen und Leerzeichen besteht
-                if (Regex.IsMatch(content, @"^[.\d\s]+$"))
+               
+                if (Regex.IsMatch(content, numberPattern))
                 {
                     // Ersetzt ein oder mehrere Leerzeichen (\s+) durch ein Komma mit Leerzeichen
-                    string cleaned = Regex.Replace(content.Trim(), @"\s+", ", ");
-                      return $"{fullMatch[0]}{cleaned}{fullMatch[fullMatch.Length - 1]}";
+                    var cleaned = Regex.Replace(content.Trim(), @"\s+", ", ");
+                    return $"{fullMatch[0]}{cleaned}{fullMatch[fullMatch.Length - 1]}";
                 }
 
                 return fullMatch; // Falls Text enthalten ist, nichts ändern

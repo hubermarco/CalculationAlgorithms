@@ -99,6 +99,14 @@ namespace CalculationAlgorithmTests
         }
 
         [Test]
+        public void When_sum_is_performed_then_result_is_as_exptect()
+        {
+            var result = _calculationAlgorithm.CalculateForArithmetricInputs("sum(-3 5 -2 4)");
+
+            Assert.AreEqual(4, double.Parse(result, CultureInfo.InvariantCulture));
+        }
+
+        [Test]
         public void When_addition_is_performed_then_result_is_as_exptect()
         {
             var result = _calculationAlgorithm.CalculateForArithmetricInputs("3+4");
